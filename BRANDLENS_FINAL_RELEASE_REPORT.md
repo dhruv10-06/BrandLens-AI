@@ -1,6 +1,6 @@
 # BRANDLENS_FINAL_RELEASE_REPORT
 
-**Release Commit SHA (Code & Docs):** `5bf4a5db1d840275f83299ce5cd7775cf18c6eae`  
+**Release Commit SHA (Code & Demo Restoration):** `ce03f93` (builds upon `5bf4a5db1d840275f83299ce5cd7775cf18c6eae`)  
 **Release Date:** 2026-12-08  
 **Branch Synchronization:** `origin/main` and `origin/master` synchronized cleanly (fast-forward, no history rewrites)
 
@@ -12,17 +12,17 @@
 - `frontend/index.html`: Standardized document `<title>` to `BrandLens AI — AI-Powered Brand Governance & Compliance`.
 - `frontend/src/components/layout/Navbar.tsx`: Updated product branding to `BrandLens AI` and descriptor badge to `Brand Governance`.
 - `frontend/src/components/layout/Sidebar.tsx`: Fixed typo (`halluncination` → `hallucination`) and replaced `Atelier Engine` / `Llama 3.3 Active` with `BrandLens Engine` / `AI Engine Active` while retaining route-highlighting test invariants.
-- `frontend/src/pages/LoginPage.tsx`: Removed competition badge (`CodeNexus India Round 3`), `Quick Access Demo Accounts` shortcut, hardcoded demo credentials (`DemoCreator123!`, `DemoReviewer123!`), `evaluator@company.com` placeholder, and unused icon imports.
+- `frontend/src/pages/LoginPage.tsx`: Restored original 1-click **Quick Access Demo Accounts** (`handleDemoSignIn` for Creator `creator@brandlens.demo` and Reviewer `reviewer@brandlens.demo`), removed competition badge (`CodeNexus India Round 3`) and `evaluator@company.com` placeholder, and retained standard credential sign-in.
 - `frontend/src/pages/RegisterPage.tsx`: Standardized branding to `BrandLens AI`.
-- `frontend/src/pages/DashboardPage.tsx`: Replaced `Welcome to the Atelier` and `CodeNexus Evaluator Case` with `Welcome back` and `Latest Audit Summary`.
-- `frontend/src/pages/NewSubmissionPage.tsx`: Renamed onboarding preset buttons to `Load Violation Sample` / `Load Compliant Sample` and cleaned comments.
+- `frontend/src/pages/DashboardPage.tsx`: Replaced `Welcome to the Atelier` and `CodeNexus Evaluator Case` with `Welcome back` and `Latest Audit Summary` while keeping the Spotlight audit card and `Recent Submissions`.
+- `frontend/src/pages/NewSubmissionPage.tsx`: Retained optional 1-click onboarding sample presets (`Load Violation Sample` / `Load Compliant Sample`) with the original `ApexFlow` copy and SVG creative asset.
 - `frontend/src/pages/ReviewDetailsPage.tsx`: Clarified `CMS Staging` and `Social Staging` dispatch options as `Simulated Export` to accurately distinguish them from live `Webhook` HTTP POST dispatch.
-- `frontend/src/api/org.api.ts`: Removed unused `seedDemo` client method.
+- `frontend/src/api/org.api.ts`: Preserved `seedDemo` alongside `getOrganization` and `updateBrandVoice`.
 - `frontend/.env.example`: Updated production `VITE_API_URL` instructions cleanly.
 
 ### Backend (`backend/`)
 - `backend/src/controllers/auth.controller.ts`: Disambiguated auto-generated organisation slugs on collision when `orgSlug` is omitted during public registration, preventing unintended cross-tenant merges.
-- `backend/src/server.ts`: Guarded empty-database demo seeding (`SeedService.seedDemoData()`) so it executes only in non-production environments (or when `ALLOW_DEMO_SEED === 'true'`).
+- `backend/src/server.ts`: Preserved original empty-database demo workspace initialization (`SeedService.seedDemoData()` when `orgCount === 0` unless `ALLOW_DEMO_SEED=false`), ensuring existing production data is untouched while fresh clones/empty DBs initialize the `ApexFlow Technologies` demo accounts automatically.
 - `backend/src/app.ts`: Tightened CORS origin policy from wildcard `*.vercel.app` to configured `ENV.FRONTEND_URL` origins, `https://brand-lens-ai-one.vercel.app`, scoped `^https://brand-lens-ai(-[a-z0-9-]+)?\.vercel\.app$` previews, and dev-only localhost origins.
 - `backend/src/services/publishingIntegration.service.ts` & `backend/src/controllers/review.controller.ts`: Added `validateWebhookUrl()` SSRF protection rejecting loopback, private (`10.*`, `172.16-31.*`, `192.168.*`), link-local (`169.254.*`), `.local`/`.internal` targets, and non-HTTPS URLs in production.
 - `backend/src/services/rag.service.ts` & `backend/src/services/analysis.service.ts`: Fixed RAG exact-match fact formatting so `approved_terminology`, `fact`, and `tone_rule` entries are labeled accurately rather than `• Prohibited:`, preventing false positives in deterministic rule evaluation.
@@ -53,17 +53,20 @@
 
 ### Vercel Frontend
 - **URL:** [https://brand-lens-ai-one.vercel.app/](https://brand-lens-ai-one.vercel.app/)
-- **Verified Live Assets:** `index.html` serves `<title>BrandLens AI — AI-Powered Brand Governance & Compliance</title>` referencing `/assets/index-nrPwEpyr.js` (HTTP `200 OK`) and `/assets/index-FueJDn2u.css` (HTTP `200 OK`).
+- **Verified Live Assets:** `index.html` serves `<title>BrandLens AI — AI-Powered Brand Governance & Compliance</title>` referencing `/assets/index-BeVbGbHE.js` (HTTP `200 OK`) and `/assets/index-Bnmn7fGv.css` (HTTP `200 OK`).
 - **Verified SPA Fallback Routes (HTTP `200 OK`):** `/`, `/guidelines`, `/submissions`, `/analytics`, `/review-queue`, `/login`, `/register`.
-- **Verified Clean Bundle:** Live JS bundle contains `"AI-Powered Brand Governance"` and API target `"https://brandlens-ai-emjp.onrender.com/api"`, with `0` matches for `CodeNexus`, `DemoCreator123`, `DemoReviewer123`, or `evaluator`.
+- **Verified Demo Bundle & Clean Identity:** Live JS bundle contains `"Quick Access Demo Accounts"`, `"creator@brandlens.demo"`, `"reviewer@brandlens.demo"`, `"Load Violation Sample"`, `"Load Compliant Sample"`, and API target `"https://brandlens-ai-emjp.onrender.com/api"`, with `0` matches for `CodeNexus`.
 
-### Render Backend
+### Render Backend & Restored Demo Records Verification
 - **URL:** [https://brandlens-ai-emjp.onrender.com](https://brandlens-ai-emjp.onrender.com)
-- **Health Endpoint (`GET /api/health`):** HTTP `200 OK` (`uptime: 60.29s` immediately post-deploy confirming live rollout of `5bf4a5d`).
+- **Health Endpoint (`GET /api/health`):** HTTP `200 OK` (`uptime: 59.77s` immediately post-deploy confirming live rollout of `ce03f93`).
 - **Reported Runtime Status:**
   - `environment`: `"production"`
   - `database`: `{"status": "connected", "name": "test"}`
   - `aiService`: `{"provider": "Groq", "model": "qwen/qwen3.8-27b", "configured": true}`
+- **Verified Original Production MongoDB Demo Data (`ApexFlow Technologies`, `slug: apexflow`):**
+  - **Creator Account:** `Alex Rivera (Content Creator)` (`creator@brandlens.demo`, role `creator`) — live sign-in `200 OK`; retrieves `ApexFlow_Global_Brand_Guidelines_2026.txt` (`4` chunks), `8` approved facts/terminology/tone rules, `14` submissions (text + visual assets with findings, suggested corrections, and revision history); blocked `403` from `/api/review/queue`.
+  - **Reviewer Account:** `Elena Rostova (Brand Governance Lead)` (`reviewer@brandlens.demo`, role `reviewer`) — live sign-in `200 OK`; retrieves `6` pending review queue items, outbound publishing JSON preview, `3` historical review decisions, and MongoDB analytics (`totalSubmissions: 14`, `averageComplianceScore: 55`, `approvalRate: 25%`, `6` recurring violations).
 
 ---
 
