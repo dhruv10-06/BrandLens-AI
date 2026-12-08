@@ -1,6 +1,6 @@
 import { createApp } from './app.js';
 import { connectDB, disconnectDB } from './config/db.js';
-import { ENV, isProd } from './config/env.js';
+import { ENV } from './config/env.js';
 import { SeedService } from './services/seed.service.js';
 import { Organisation } from './models/Organisation.js';
 
@@ -11,16 +11,15 @@ async function startServer() {
     console.log('[BrandLens AI] Initializing backend services...');
     await connectDB();
 
-    // Auto-seed sample workspace data only in non-production environments (or when explicitly opted in)
-    const shouldAllowSeed = !isProd || process.env.ALLOW_DEMO_SEED === 'true';
-    if (shouldAllowSeed) {
+    // Check if initial demo workspace seed is needed (only when database is empty)
+    if (process.env.ALLOW_DEMO_SEED !== 'false') {
       const orgCount = await Organisation.countDocuments();
       if (orgCount === 0) {
-        console.log('[BrandLens AI] Empty development database detected. Seeding sample workspace and brand guidelines...');
+        console.log('[BrandLens AI] Empty database detected. Seeding initial demo organisation and sample brand guidelines...');
         try {
           await SeedService.seedDemoData();
         } catch (seedErr: any) {
-          console.warn('[BrandLens AI] Automatic sample seeding warning:', seedErr.message);
+          console.warn('[BrandLens AI] Automatic demo seeding warning:', seedErr.message);
         }
       }
     }

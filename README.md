@@ -111,7 +111,7 @@ BrandLens AI resolves these issues through an automated, evidence-cited AI pre-c
 
 ## 6. How the Application Works
 
-1. **Workspace Onboarding**: An administrator or creator registers an organisation workspace (`/register`), automatically creating an isolated tenant partition in MongoDB.
+1. **Interactive Demo or New Workspace**: Sign in via the 1-click **Quick Access Demo Accounts** on `/login` (`Creator` — `creator@brandlens.demo`, or `Reviewer` — `reviewer@brandlens.demo`) connected to the preloaded `ApexFlow Technologies` sample workspace, or register a brand-new isolated organisation via `/register`.
 2. **Knowledge Ingestion**: Reviewers or admins upload `.pdf`/`.txt` brand guidelines and add structured terminology rules or verified metrics. Documents are verified, extracted, chunked with overlap, embedded into 768-dim vectors, and stored scoped to `organizationId`.
 3. **Content Submission**: Creators draft marketing copy, upload a draft document, attach a creative asset (`>= 32x32px`), or combine text and visuals.
 4. **RAG + Multimodal Audit**: BrandLens AI retrieves top-K matching guideline chunks via cosine similarity along with active terminology/fact rules, prompts the configured AI provider (`gemini` or `groq`), validates the JSON response against strict Zod schemas, and computes a compliance score (weighted `55%` copy + `45%` visual for multi-format assets).
@@ -243,7 +243,7 @@ cp frontend/.env.example frontend/.env
 | `GEMINI_PER_ATTEMPT_TIMEOUT_MS` | No | `20000` |
 | `GROQ_API_KEY` | Prod (if `groq`) | Groq Console API key |
 | `GROQ_MODEL` | No | `qwen/qwen3.8-27b` |
-| `ALLOW_DEMO_SEED` | No | `false` (auto-seeding runs only in non-production unless set to `true`) |
+| `ALLOW_DEMO_SEED` | No | `true` (seeds sample demo organisation only when the database is completely empty; set to `false` to disable) |
 | `MAX_FILE_SIZE_MB` | No | `10` |
 
 ### Frontend Variables (`frontend/.env`)

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.tsx';
 import { Button } from '../components/common/Button.tsx';
-import { ShieldCheck, ArrowRight, Sparkles, AlertCircle, Compass, Award } from 'lucide-react';
+import { ShieldCheck, ArrowRight, UserCheck, Sparkles, AlertCircle, Lock, Compass, Award } from 'lucide-react';
 
 export const LoginPage: React.FC = () => {
   const [email, setEmail] = useState('');
@@ -21,6 +21,21 @@ export const LoginPage: React.FC = () => {
       navigate('/');
     } catch (err: any) {
       setError(err.response?.data?.error || err.message || 'Failed to sign in.');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleDemoSignIn = async (role: 'creator' | 'reviewer') => {
+    setError(null);
+    setIsSubmitting(true);
+    const demoEmail = role === 'creator' ? 'creator@brandlens.demo' : 'reviewer@brandlens.demo';
+    const demoPassword = role === 'creator' ? 'DemoCreator123!' : 'DemoReviewer123!';
+    try {
+      await login(demoEmail, demoPassword);
+      navigate('/');
+    } catch (err: any) {
+      setError(err.response?.data?.error || err.message || 'Demo authentication failed.');
     } finally {
       setIsSubmitting(false);
     }
@@ -101,7 +116,7 @@ export const LoginPage: React.FC = () => {
               Sign In to Your Workspace
             </h2>
             <p className="text-xs text-espresso-700 mt-1">
-              Sign in with your organization account credentials.
+              Enter your credentials or select a demo account below.
             </p>
           </div>
 
@@ -111,6 +126,64 @@ export const LoginPage: React.FC = () => {
               <span className="font-medium">{error}</span>
             </div>
           )}
+
+          {/* Quick Access Demo Accounts: Separate fixed-role accounts */}
+          <div className="p-5 rounded-xl bg-[#F5EFE4] border border-[#DDD2BF] shadow-parchment-sm space-y-3.5">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-1.5 text-xs font-bold text-espresso-900 uppercase tracking-wider font-mono">
+                <Sparkles className="w-3.5 h-3.5 text-brass-700" />
+                <span>Quick Access Demo Accounts</span>
+              </div>
+              <span className="text-[10px] uppercase font-bold text-brass-800 bg-brass-100 px-2 py-0.5 rounded border border-brass-300 font-mono">
+                Fixed Role
+              </span>
+            </div>
+            <p className="text-[11px] text-espresso-700 leading-relaxed">
+              Instantly sign in to pre-configured Creator or Reviewer demo roles with indexed brand guidelines and sample audit drafts:
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <button
+                type="button"
+                onClick={() => handleDemoSignIn('creator')}
+                disabled={isSubmitting}
+                className="flex flex-col items-start p-3 text-left bg-forest-800 hover:bg-forest-900 text-cream-50 rounded-lg transition-all shadow-parchment hover:shadow-forest-glow border border-forest-700 disabled:opacity-60"
+              >
+                <div className="flex items-center gap-1.5 font-bold text-xs mb-1">
+                  <UserCheck className="w-3.5 h-3.5 text-brass-400" />
+                  <span>Creator</span>
+                </div>
+                <span className="text-[10px] font-mono text-forest-200">
+                  creator@brandlens.demo
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => handleDemoSignIn('reviewer')}
+                disabled={isSubmitting}
+                className="flex flex-col items-start p-3 text-left bg-[#EAE1D2] hover:bg-[#DDD2BF] text-espresso-950 rounded-lg transition-all shadow-parchment border border-[#CCA678] disabled:opacity-60"
+              >
+                <div className="flex items-center gap-1.5 font-bold text-xs mb-1">
+                  <Lock className="w-3.5 h-3.5 text-brass-800" />
+                  <span>Reviewer</span>
+                </div>
+                <span className="text-[10px] font-mono text-espresso-800 font-semibold">
+                  reviewer@brandlens.demo
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <div className="relative my-4">
+            <div className="absolute inset-0 flex items-center">
+              <div className="w-full border-t border-[#DDD2BF]" />
+            </div>
+            <div className="relative flex justify-center text-xs uppercase">
+              <span className="bg-[#FAF7F0] px-3 text-espresso-600 font-bold text-[10px] tracking-widest font-mono">
+                Or authenticate with credentials
+              </span>
+            </div>
+          </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
