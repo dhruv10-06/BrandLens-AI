@@ -43,7 +43,7 @@ export const NewSubmissionPage: React.FC = () => {
     { id: 'product_copy', label: 'Product Narrative', icon: ShoppingBag, desc: 'Packaging, feature briefs, catalog copy' },
   ];
 
-  // Sample Creative SVG for 1-click evaluation
+  // Sample Creative SVG for optional onboarding preview
   const sampleNonCompliantSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="418" viewBox="0 0 800 418">
     <defs>
       <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -210,7 +210,7 @@ export const NewSubmissionPage: React.FC = () => {
           </p>
         </div>
 
-        {/* 1-Click Evaluator Presets */}
+        {/* Optional Onboarding Sample Presets */}
         <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
           <button
             type="button"
@@ -219,7 +219,7 @@ export const NewSubmissionPage: React.FC = () => {
             title="Load sample copy with intentional brand rule violations"
           >
             <AlertCircle className="w-3.5 h-3.5 text-oxblood-700" />
-            <span>Load Violation Case</span>
+            <span>Load Violation Sample</span>
           </button>
           <button
             type="button"
@@ -228,7 +228,7 @@ export const NewSubmissionPage: React.FC = () => {
             title="Load enterprise compliant copy sample"
           >
             <CheckCircle2 className="w-3.5 h-3.5 text-forest-800" />
-            <span>Load Compliant Case</span>
+            <span>Load Compliant Sample</span>
           </button>
         </div>
       </div>

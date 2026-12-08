@@ -44,7 +44,7 @@ export const RegisterPage: React.FC = () => {
             </div>
             <div>
               <span className="font-serif text-xl tracking-tight font-bold text-cream-50">
-                BrandLens <span className="text-brass-400 italic font-normal">Atelier</span>
+                BrandLens <span className="text-brass-400 italic font-normal">AI</span>
               </span>
               <p className="text-[10px] text-forest-300 uppercase tracking-widest font-mono">
                 Organization Provisioning

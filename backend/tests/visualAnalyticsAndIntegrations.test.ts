@@ -12,7 +12,7 @@ import { PublishingIntegrationService } from '../src/services/publishingIntegrat
 
 const app = createApp();
 
-describe('Round 3 Mandatory Improvements: Visual Compliance, Analytics & Multi-Format Intelligence', () => {
+describe('Visual Compliance, Governance Analytics & Multi-Format Integrations', () => {
   let creatorToken = '';
   let reviewerToken = '';
   let creatorUser: any;
@@ -25,12 +25,12 @@ describe('Round 3 Mandatory Improvements: Visual Compliance, Analytics & Multi-F
     await connectDB();
 
     // Clean test records
-    await Organisation.deleteMany({ slug: { $in: ['round3-test-org', 'round3-foreign-org'] } });
-    await User.deleteMany({ email: { $in: ['r3creator@brandlens.io', 'r3reviewer@brandlens.io', 'foreign@brandlens.io'] } });
+    await Organisation.deleteMany({ slug: { $in: ['enterprise-test-org', 'enterprise-foreign-org'] } });
+    await User.deleteMany({ email: { $in: ['vcreator@brandlens.io', 'vreviewer@brandlens.io', 'foreign@brandlens.io'] } });
 
     org = await Organisation.create({
-      name: 'Round 3 Apex Enterprises',
-      slug: 'round3-test-org',
+      name: 'ApexFlow Enterprise Test',
+      slug: 'enterprise-test-org',
       brandVoiceSummary: 'Authoritative, technical, clear.',
       brandVisualRules: {
         primaryColors: ['#4F46E5', '#0F172A', '#FFFFFF'],
@@ -44,17 +44,17 @@ describe('Round 3 Mandatory Improvements: Visual Compliance, Analytics & Multi-F
 
     foreignOrg = await Organisation.create({
       name: 'Foreign Org Ltd',
-      slug: 'round3-foreign-org',
+      slug: 'enterprise-foreign-org',
     });
 
     // Register creator in org
     const cRes = await request(app)
       .post('/api/auth/register')
       .send({
-        name: 'R3 Creator',
-        email: 'r3creator@brandlens.io',
+        name: 'Workspace Creator',
+        email: 'vcreator@brandlens.io',
         password: 'Password123!',
-        orgSlug: 'round3-test-org',
+        orgSlug: 'enterprise-test-org',
       });
     creatorToken = cRes.body.token;
     creatorUser = cRes.body.user;
@@ -66,24 +66,18 @@ describe('Round 3 Mandatory Improvements: Visual Compliance, Analytics & Multi-F
         name: 'Foreign User',
         email: 'foreign@brandlens.io',
         password: 'Password123!',
-        orgSlug: 'round3-foreign-org',
+        orgSlug: 'enterprise-foreign-org',
       });
     foreignToken = fRes.body.token;
 
     // Create Reviewer in org directly
-    const salt = '$2a$10$abcdefghijklmnopqrstuu';
     reviewerUser = await User.create({
-      name: 'R3 Reviewer',
-      email: 'r3reviewer@brandlens.io',
+      name: 'Workspace Reviewer',
+      email: 'vreviewer@brandlens.io',
       passwordHash: '$2a$10$7Z8qM8sJ8sJ8sJ8sJ8sJ8e7Z8qM8sJ8sJ8sJ8sJ8sJ8e7Z8qM8sJ',
       role: 'reviewer',
       organizationId: org._id,
     });
-
-    // Log in reviewer to get valid JWT
-    const rRes = await request(app)
-      .post('/api/auth/login')
-      .send({ email: 'r3creator@brandlens.io', password: 'Password123!' });
     // Use jwt signed manually with reviewer role
     const jwt = (await import('jsonwebtoken')).default;
     const { ENV } = await import('../src/config/env.js');
@@ -99,9 +93,9 @@ describe('Round 3 Mandatory Improvements: Visual Compliance, Analytics & Multi-F
   });
 
   // ----------------------------------------------------
-  // IMPROVEMENT 1: Visual Brand Compliance Engine Tests
+  // MODULE 1: Visual Brand Compliance Engine Tests
   // ----------------------------------------------------
-  describe('Improvement 1: Visual Brand Compliance Engine', () => {
+  describe('Module 1: Visual Brand Compliance Engine', () => {
     it('should analyze image asset and flag unapproved colors and missing logo', async () => {
       const sampleSvg = `<svg><rect fill="#FF1493" width="100" height="100"/><text>Test</text></svg>`;
       const base64 = Buffer.from(sampleSvg).toString('base64');
@@ -159,9 +153,9 @@ describe('Round 3 Mandatory Improvements: Visual Compliance, Analytics & Multi-F
   });
 
   // ----------------------------------------------------
-  // IMPROVEMENT 2: Intelligent Brand Governance & Analytics
+  // MODULE 2: Intelligent Brand Governance & Analytics
   // ----------------------------------------------------
-  describe('Improvement 2: Intelligent Brand Governance & Analytics', () => {
+  describe('Module 2: Intelligent Brand Governance & Analytics', () => {
     it('should generate real organization analytics metrics with category breakdowns and recurring issues', async () => {
       const metrics = await AnalyticsService.getOrganizationAnalytics(org._id);
 
@@ -194,9 +188,9 @@ describe('Round 3 Mandatory Improvements: Visual Compliance, Analytics & Multi-F
   });
 
   // ----------------------------------------------------
-  // IMPROVEMENT 3: Multi-Format Content & Publishing Integrations
+  // MODULE 3: Multi-Format Content & Publishing Integrations
   // ----------------------------------------------------
-  describe('Improvement 3: Multi-Format Content & Publishing Integrations', () => {
+  describe('Module 3: Multi-Format Content & Publishing Integrations', () => {
     let testSubId = '';
 
     beforeAll(async () => {

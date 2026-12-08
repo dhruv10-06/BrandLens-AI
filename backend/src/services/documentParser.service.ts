@@ -87,7 +87,10 @@ export class DocumentParserService {
     if (fileType === 'pdf') {
       try {
         // Execute PDF parsing with strict timeout protection against decompression bombs / hang
-        const parsePromise = pdfParse(buffer, {
+        // Copy into an isolated Uint8Array (byteOffset === 0) so pdfjs inside pdf-parse
+        // never reads from Node's shared Buffer slab pool on small PDF uploads.
+        const isolatedPdfBytes = new Uint8Array(buffer);
+        const parsePromise = pdfParse(isolatedPdfBytes as unknown as Buffer, {
           max: 100, // Limit max pages to prevent memory exhaustion
         });
 

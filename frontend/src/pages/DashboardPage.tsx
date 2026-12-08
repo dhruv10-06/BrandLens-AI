@@ -62,7 +62,7 @@ export const DashboardPage: React.FC = () => {
             <span>Brand Governance • Active</span>
           </div>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-serif text-espresso-950 tracking-tight leading-[1.15]">
-            Welcome to the Atelier, {user?.name}
+            Welcome back, {user?.name}
           </h1>
           <p className="text-sm sm:text-base text-espresso-800 leading-relaxed font-sans max-w-2xl">
             BrandLens AI autonomously audits your creative assets, claims, and campaign copy against indexed brand guidelines and verified organizational facts prior to public distribution.
@@ -152,12 +152,12 @@ export const DashboardPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Right Column (5 cols): Evaluator Spotlight Docket */}
+        {/* Right Column (5 cols): Featured Audit Summary */}
         <div className="lg:col-span-5 bg-[#F5EFE4] p-7 sm:p-8 rounded-2xl border border-[#CCA678] shadow-parchment flex flex-col justify-between space-y-5">
           <div className="space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-[10px] font-bold uppercase tracking-widest text-brass-800 font-mono">
-                CodeNexus Evaluator Case
+                Latest Audit Summary
               </span>
               <span className="text-[10px] font-bold uppercase bg-brass-200 text-brass-900 px-2 py-0.5 rounded font-mono">
                 Live Audit
@@ -205,7 +205,7 @@ export const DashboardPage: React.FC = () => {
             ) : (
               <Link to="/submissions/new">
                 <Button variant="primary" size="md" className="w-full" iconRight={<PlusCircle className="w-4 h-4 text-brass-400" />}>
-                  Create Sample Submission
+                  Submit Content for Audit
                 </Button>
               </Link>
             )}

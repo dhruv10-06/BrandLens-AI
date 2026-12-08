@@ -4,15 +4,17 @@ node_modules/
 
 # Environment files
 .env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
+.env.*
+!.env.example
 
 # Build outputs
 dist/
 build/
+coverage/
 *.tsbuildinfo
+
+# Local database caches
+.mongodb-data/
 
 # Logs
 logs/

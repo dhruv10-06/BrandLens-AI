@@ -17,10 +17,10 @@ export const Navbar: React.FC = () => {
             <div>
               <div className="flex items-center gap-2">
                 <span className="font-bold text-espresso-950 text-lg tracking-tight font-serif">
-                  BrandLens <span className="text-brass-700 italic font-normal">Atelier</span>
+                  BrandLens <span className="text-brass-700 italic font-normal">AI</span>
                 </span>
                 <span className="inline-block text-[9px] font-bold uppercase tracking-widest bg-[#F5EFE4] text-espresso-800 px-2.5 py-0.5 rounded-full border border-[#DDD2BF] font-mono">
-                  Sovereign AI
+                  Brand Governance
                 </span>
               </div>
               <p className="hidden md:block text-[11px] text-espresso-600 font-medium tracking-tight leading-none mt-0.5">

@@ -2,7 +2,7 @@ import express, { Express } from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import morgan from 'morgan';
-import { ENV, isDev } from './config/env.js';
+import { ENV, isDev, isProd } from './config/env.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import { generalLimiter } from './middleware/rateLimiter.js';
 
@@ -28,18 +28,32 @@ export function createApp(): Express {
   );
 
   // 2. CORS Configuration
+  const configuredOrigins = ENV.FRONTEND_URL.split(',')
+    .map((o) => o.trim())
+    .filter(Boolean);
+
   const allowedOrigins = [
-    ENV.FRONTEND_URL,
-    'http://localhost:5173',
-    'http://127.0.0.1:5173',
-    'http://localhost:3000',
+    ...configuredOrigins,
+    'https://brand-lens-ai-one.vercel.app',
+    ...(!isProd
+      ? ['http://localhost:5173', 'http://127.0.0.1:5173', 'http://localhost:3000']
+      : []),
   ];
+
+  const isAllowedOrigin = (origin: string): boolean => {
+    if (allowedOrigins.includes(origin)) return true;
+    // Allow official Vercel preview deployments scoped to this project only
+    if (/^https:\/\/brand-lens-ai(-[a-z0-9-]+)?\.vercel\.app$/i.test(origin)) {
+      return true;
+    }
+    return false;
+  };
 
   app.use(
     cors({
       origin: (origin, callback) => {
         // Allow requests with no origin (like mobile apps, curl, server-to-server)
-        if (!origin || allowedOrigins.includes(origin) || origin.endsWith('.vercel.app')) {
+        if (!origin || isAllowedOrigin(origin)) {
           callback(null, true);
         } else {
           callback(new Error(`CORS origin policy blocked request from: ${origin}`));

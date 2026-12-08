@@ -48,6 +48,14 @@ export class ReviewController {
     try {
       const { id } = req.params;
       const { decision, comments, publishChannel, customWebhookUrl } = MakeDecisionSchema.parse(req.body);
+      if (customWebhookUrl) {
+        try {
+          PublishingIntegrationService.validateWebhookUrl(customWebhookUrl);
+        } catch (urlErr: any) {
+          res.status(400).json({ success: false, error: urlErr.message });
+          return;
+        }
+      }
       const orgId = new mongoose.Types.ObjectId(req.user!.organizationId);
       const reviewerId = new mongoose.Types.ObjectId(req.user!.id);
 

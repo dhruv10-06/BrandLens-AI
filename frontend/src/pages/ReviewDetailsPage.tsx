@@ -385,10 +385,10 @@ export const ReviewDetailsPage: React.FC = () => {
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {[
-              { id: 'webhook', name: 'Webhook', desc: 'Enterprise Endpoint' },
-              { id: 'cms', name: 'CMS Pipeline', desc: 'Draft / Staging' },
-              { id: 'social_media', name: 'Social Engine', desc: 'Social Outbox' },
-              { id: 'internal', name: 'Vault Only', desc: 'Internal Archive' },
+              { id: 'webhook', name: 'Webhook', desc: 'HTTP POST Endpoint' },
+              { id: 'cms', name: 'CMS Staging', desc: 'Simulated Export' },
+              { id: 'social_media', name: 'Social Staging', desc: 'Simulated Export' },
+              { id: 'internal', name: 'Archive Only', desc: 'Internal Record' },
             ].map((ch) => (
               <button
                 key={ch.id}

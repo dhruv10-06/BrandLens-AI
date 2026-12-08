@@ -1,5 +1,6 @@
 import { IContentSubmission } from '../models/ContentSubmission.js';
 import { IOrganisation } from '../models/Organisation.js';
+import { isProd } from '../config/env.js';
 
 export interface PublishPayload {
   submissionId: string;
@@ -31,6 +32,47 @@ export interface PublishResult {
 }
 
 export class PublishingIntegrationService {
+  /**
+   * Validates webhook URLs to prevent Server-Side Request Forgery (SSRF) against
+   * loopback, link-local, metadata, or private network addresses.
+   */
+  public static validateWebhookUrl(rawUrl: string): URL {
+    let parsed: URL;
+    try {
+      parsed = new URL(rawUrl);
+    } catch {
+      throw new Error('Invalid webhook URL format.');
+    }
+
+    if (parsed.protocol !== 'https:' && (isProd || parsed.protocol !== 'http:')) {
+      throw new Error(
+        isProd
+          ? 'Webhook URL must use HTTPS in production.'
+          : 'Webhook URL must use HTTP or HTTPS.'
+      );
+    }
+
+    const host = parsed.hostname.toLowerCase().replace(/^\[|\]$/g, '');
+    const blockedHosts = new Set(['localhost', '127.0.0.1', '0.0.0.0', '::1', 'metadata.google.internal']);
+    if (
+      blockedHosts.has(host) ||
+      host.endsWith('.local') ||
+      host.endsWith('.internal') ||
+      host.startsWith('127.') ||
+      host.startsWith('10.') ||
+      host.startsWith('169.254.') ||
+      host.startsWith('192.168.') ||
+      /^172\.(1[6-9]|2\d|3[01])\./.test(host) ||
+      host.startsWith('fc') ||
+      host.startsWith('fd') ||
+      host.startsWith('fe80:')
+    ) {
+      throw new Error('Webhook URL cannot target loopback, private, or link-local network addresses.');
+    }
+
+    return parsed;
+  }
+
   /**
    * Generates formatted publication payload for a reviewer-approved submission.
    */
@@ -76,6 +118,7 @@ export class PublishingIntegrationService {
 
     if (channel === 'webhook' && targetUrl) {
       try {
+        this.validateWebhookUrl(targetUrl);
         const controller = new AbortController();
         const timeout = setTimeout(() => controller.abort(), 8000);
 

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.tsx';
 import { Button } from '../components/common/Button.tsx';
-import { ShieldCheck, ArrowRight, UserCheck, Sparkles, AlertCircle, Lock, Compass, Award } from 'lucide-react';
+import { ShieldCheck, ArrowRight, Sparkles, AlertCircle, Compass, Award } from 'lucide-react';
 
 export const LoginPage: React.FC = () => {
   const [email, setEmail] = useState('');
@@ -26,21 +26,6 @@ export const LoginPage: React.FC = () => {
     }
   };
 
-  const handleDemoSignIn = async (role: 'creator' | 'reviewer') => {
-    setError(null);
-    setIsSubmitting(true);
-    const demoEmail = role === 'creator' ? 'creator@brandlens.demo' : 'reviewer@brandlens.demo';
-    const demoPassword = role === 'creator' ? 'DemoCreator123!' : 'DemoReviewer123!';
-    try {
-      await login(demoEmail, demoPassword);
-      navigate('/');
-    } catch (err: any) {
-      setError(err.response?.data?.error || err.message || 'Demo authentication failed.');
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
   return (
     <div className="min-h-screen bg-[#FAF7F0] flex flex-col lg:flex-row text-espresso-900 selection:bg-brand-600 selection:text-cream-50">
       {/* Left Wing: Editorial Heritage & Brand Manifesto */}
@@ -52,7 +37,7 @@ export const LoginPage: React.FC = () => {
             </div>
             <div>
               <span className="font-serif text-xl tracking-tight font-bold text-cream-50">
-                BrandLens <span className="text-brass-400 italic font-normal">Atelier</span>
+                BrandLens <span className="text-brass-400 italic font-normal">AI</span>
               </span>
               <p className="text-[10px] text-forest-300 uppercase tracking-widest font-mono">
                 Brand Governance
@@ -63,10 +48,10 @@ export const LoginPage: React.FC = () => {
           <div className="space-y-4 pt-6">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-forest-900/80 border border-brass-500/30 text-brass-300 text-xs font-mono">
               <Sparkles className="w-3.5 h-3.5 text-brass-400" />
-              <span>CodeNexus India Round 3</span>
+              <span>AI-Powered Brand Governance</span>
             </div>
             <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.15] text-cream-50">
-              The sovereign checkpoint where world-class brands preserve absolute integrity.
+              The pre-publication checkpoint where teams preserve brand integrity.
             </h1>
             <p className="text-sm text-forest-200 leading-relaxed max-w-md font-sans">
               Autonomous multimodal intelligence safeguarding visual standards, messaging claims, and brand voice before content reaches the world.
@@ -116,7 +101,7 @@ export const LoginPage: React.FC = () => {
               Sign In to Your Workspace
             </h2>
             <p className="text-xs text-espresso-700 mt-1">
-              Enter your credentials or select a demo account below.
+              Sign in with your organization account credentials.
             </p>
           </div>
 
@@ -126,64 +111,6 @@ export const LoginPage: React.FC = () => {
               <span className="font-medium">{error}</span>
             </div>
           )}
-
-          {/* Secure Demonstrator Access: Separate fixed-role accounts */}
-          <div className="p-5 rounded-xl bg-[#F5EFE4] border border-[#DDD2BF] shadow-parchment-sm space-y-3.5">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-1.5 text-xs font-bold text-espresso-900 uppercase tracking-wider font-mono">
-                <Sparkles className="w-3.5 h-3.5 text-brass-700" />
-                <span>Quick Access Demo Accounts</span>
-              </div>
-              <span className="text-[10px] uppercase font-bold text-brass-800 bg-brass-100 px-2 py-0.5 rounded border border-brass-300 font-mono">
-                Fixed Role
-              </span>
-            </div>
-            <p className="text-[11px] text-espresso-700 leading-relaxed">
-              Instantly authenticate into dedicated evaluator roles with indexed brand guidelines and sample violation drafts:
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <button
-                type="button"
-                onClick={() => handleDemoSignIn('creator')}
-                disabled={isSubmitting}
-                className="flex flex-col items-start p-3 text-left bg-forest-800 hover:bg-forest-900 text-cream-50 rounded-lg transition-all shadow-parchment hover:shadow-forest-glow border border-forest-700 disabled:opacity-60"
-              >
-                <div className="flex items-center gap-1.5 font-bold text-xs mb-1">
-                  <UserCheck className="w-3.5 h-3.5 text-brass-400" />
-                  <span>Creator</span>
-                </div>
-                <span className="text-[10px] font-mono text-forest-200">
-                  creator@brandlens.demo
-                </span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => handleDemoSignIn('reviewer')}
-                disabled={isSubmitting}
-                className="flex flex-col items-start p-3 text-left bg-[#EAE1D2] hover:bg-[#DDD2BF] text-espresso-950 rounded-lg transition-all shadow-parchment border border-[#CCA678] disabled:opacity-60"
-              >
-                <div className="flex items-center gap-1.5 font-bold text-xs mb-1">
-                  <Lock className="w-3.5 h-3.5 text-brass-800" />
-                  <span>Reviewer</span>
-                </div>
-                <span className="text-[10px] font-mono text-espresso-800 font-semibold">
-                  reviewer@brandlens.demo
-                </span>
-              </button>
-            </div>
-          </div>
-
-          <div className="relative my-4">
-            <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-[#DDD2BF]" />
-            </div>
-            <div className="relative flex justify-center text-xs uppercase">
-              <span className="bg-[#FAF7F0] px-3 text-espresso-600 font-bold text-[10px] tracking-widest font-mono">
-                Or authenticate with credentials
-              </span>
-            </div>
-          </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
@@ -195,7 +122,7 @@ export const LoginPage: React.FC = () => {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="evaluator@company.com"
+                placeholder="name@company.com"
                 className="atelier-input"
               />
             </div>

@@ -18,10 +18,5 @@ export const orgApi = {
     const res = await api.patch('/org/brand-voice', data);
     return res.data;
   },
-
-  seedDemo: async (force = false): Promise<{ success: boolean; message: string; data: any }> => {
-    const res = await api.post('/org/seed-demo', { force });
-    return res.data;
-  },
 };
 

@@ -1,4 +1,5 @@
 import { Request, Response, NextFunction } from 'express';
+import crypto from 'crypto';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { z } from 'zod';
@@ -46,22 +47,39 @@ export class AuthController {
       let org;
       if (orgSlug) {
         org = await Organisation.findOne({ slug: orgSlug.toLowerCase() });
-      }
-
-      if (!org) {
-        const generatedSlug = (orgSlug || orgName || 'my-org')
+        if (!org) {
+          const sanitizedSlug = orgSlug
+            .toLowerCase()
+            .replace(/[^a-z0-9]/g, '-')
+            .replace(/-+/g, '-')
+            .replace(/^-|-$/g, '') || `org-${crypto.randomBytes(3).toString('hex')}`;
+          org = await Organisation.findOne({ slug: sanitizedSlug });
+          if (!org) {
+            org = await Organisation.create({
+              name: orgName || 'Default Organisation',
+              slug: sanitizedSlug,
+              description: `Brand workspace for ${orgName || 'BrandLens AI'}`,
+            });
+          }
+        }
+      } else {
+        // Public workspace creation without explicit orgSlug must always provision an isolated tenant
+        const baseSlug = (orgName || 'workspace')
           .toLowerCase()
           .replace(/[^a-z0-9]/g, '-')
-          .replace(/-+/g, '-');
+          .replace(/-+/g, '-')
+          .replace(/^-|-$/g, '') || 'workspace';
 
-        org = await Organisation.findOne({ slug: generatedSlug });
-        if (!org) {
-          org = await Organisation.create({
-            name: orgName || 'Default Organisation',
-            slug: generatedSlug,
-            description: `Brand workspace for ${orgName || 'BrandLens AI'}`,
-          });
+        let uniqueSlug = baseSlug;
+        if (await Organisation.findOne({ slug: uniqueSlug })) {
+          uniqueSlug = `${baseSlug}-${crypto.randomBytes(3).toString('hex')}`;
         }
+
+        org = await Organisation.create({
+          name: orgName || 'Default Organisation',
+          slug: uniqueSlug,
+          description: `Brand workspace for ${orgName || 'BrandLens AI'}`,
+        });
       }
 
       // Hash password securely

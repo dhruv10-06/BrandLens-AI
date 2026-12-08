@@ -73,5 +73,37 @@ describe('Analysis and Findings Validation', () => {
     const validated = AIAnalysisReportSchema.parse(result);
     expect(validated.overallComplianceScore).toBeLessThan(90);
   });
+
+  it('should not flag approved terminology as a prohibited violation in rule-based analysis', () => {
+    const mockRagWithApprovedTerm = {
+      evidenceList: [
+        {
+          id: '2',
+          sourceType: 'terminology' as const,
+          title: 'Official Rule: ApexFlow Platform',
+          content: '• Approved Term: "ApexFlow Platform" -> Guidance: "Always refer to as ApexFlow Platform." (Context: Global)',
+          similarityScore: 1.0,
+        },
+      ],
+      guidelineChunkIds: [],
+      factsSummary: '• Approved Term: "ApexFlow Platform" -> Usage: "Always refer to as ApexFlow Platform."',
+      hasSufficientEvidence: true,
+    };
+
+    const compliantContent = 'The ApexFlow Platform delivers enterprise automation with verified 99.99% uptime.';
+    const result = AnalysisService.runRuleBasedAnalysis(
+      compliantContent,
+      'press_release',
+      'Product Briefing',
+      mockRagWithApprovedTerm
+    );
+
+    const falseViolation = result.findings.find(
+      (f) => f.originalText.toLowerCase() === 'apexflow platform'
+    );
+    expect(falseViolation).toBeUndefined();
+    expect(result.overallComplianceScore).toBeGreaterThanOrEqual(90);
+    expect(result.status).toBe('passed');
+  });
 });
 

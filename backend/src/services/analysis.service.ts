@@ -391,7 +391,7 @@ Please analyze the submitted content against the approved brand evidence above a
 
     // 1. Scan for prohibited words or phrases mentioned in evidence
     for (const ev of ragResult.evidenceList) {
-      if (ev.sourceType === 'terminology' || ev.content.toLowerCase().includes('prohibited')) {
+      if (ev.content.toLowerCase().includes('prohibited:')) {
         const match = ev.content.match(/["']([^"']+)["']/);
         const term = match ? match[1] : null;
         if (term && lowerContent.includes(term.toLowerCase())) {
@@ -403,6 +403,8 @@ Please analyze the submitted content against the approved brand evidence above a
             supportingEvidence: ev.content,
             suggestedCorrection: ev.content.includes('Preferred:')
               ? ev.content.split('Preferred: "')[1]?.split('"')[0] || 'approved brand alternative'
+              : ev.content.includes('Guidance:')
+              ? ev.content.split('Guidance: "')[1]?.split('"')[0] || 'approved brand alternative'
               : 'Remove or replace with an approved term.',
             confidence: 0.98,
             evidenceStatus: 'verified_violation',

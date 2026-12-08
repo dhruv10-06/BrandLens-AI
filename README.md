@@ -1,233 +1,330 @@
 # BrandLens AI
 
-> **Your Brand's Intelligent Checkpoint Before Publication.**  
-> *Developed for CodeNexus India 2026 — Round 3 (Final Round).*
+**An AI-powered brand governance platform that helps organisations maintain brand consistency across content and visual assets through intelligent analysis and human review.**
 
-[![CodeNexus 2026](https://img.shields.io/badge/CodeNexus%20India-2026%20Round%203-blue.svg)](https://github.com/dhruv10-06/BrandLens-AI)
-[![Tests Passing](https://img.shields.io/badge/Automated%20Tests-45%2F45%20Passing-brightgreen.svg)](https://github.com/dhruv10-06/BrandLens-AI)
-[![AI Engine](https://img.shields.io/badge/AI%20Engine-Gemini%202.5%20Flash%20Multimodal-orange.svg)](https://aistudio.google.com/)
-[![Security](https://img.shields.io/badge/RBAC%20%26%20SoD-Enforced-success.svg)](https://github.com/dhruv10-06/BrandLens-AI)
+[![Live App](https://img.shields.io/badge/Live%20App-Vercel-1C3228.svg)](https://brand-lens-ai-one.vercel.app/)
+[![API Health](https://img.shields.io/badge/API-Render-243C32.svg)](https://brandlens-ai-emjp.onrender.com/api/health)
+[![Automated Tests](https://img.shields.io/badge/Automated%20Tests-129%20Passing-brightgreen.svg)](https://github.com/dhruv10-06/BrandLens-AI)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.7-blue.svg)](https://www.typescriptlang.org/)
 
-BrandLens AI is an enterprise AI-powered brand governance platform that enforces brand guidelines, tone-of-voice rules, product facts, visual brand identity, and messaging compliance across multi-format marketing collateral before publication.
+### Live Links
 
----
-
-## 🌐 Live Deployments & Repository
-
-- **Frontend Application**: [https://brand-lens-ai-one.vercel.app/](https://brand-lens-ai-one.vercel.app/)
+- **Live Application**: [https://brand-lens-ai-one.vercel.app/](https://brand-lens-ai-one.vercel.app/)
 - **Backend API**: [https://brandlens-ai-emjp.onrender.com](https://brandlens-ai-emjp.onrender.com)
-- **API Health Check**: [https://brandlens-ai-emjp.onrender.com/api/health](https://brandlens-ai-emjp.onrender.com/api/health)
-- **GitHub Repository**: [https://github.com/dhruv10-06/BrandLens-AI](https://github.com/dhruv10-06/BrandLens-AI)
+- **API Health Endpoint**: [https://brandlens-ai-emjp.onrender.com/api/health](https://brandlens-ai-emjp.onrender.com/api/health)
+- **Source Repository**: [https://github.com/dhruv10-06/BrandLens-AI](https://github.com/dhruv10-06/BrandLens-AI)
 
 ---
 
-## 🚀 The Three Mandatory Round 3 Improvements
+## 1. Introduction & Product Description
 
-All three committed improvements from Round 2 have been built, integrated, and verified with zero mock numbers:
+**BrandLens AI** is a full-stack enterprise brand governance platform that enables organisations to verify marketing copy, editorial articles, draft documents, and visual creative assets against official brand guidelines before publication.
 
-### 1. Visual Brand Compliance Engine (Multimodal AI)
-- **Multimodal Visual Inspection**: Integrates Google Gemini 2.5 Flash via native base64 inline images (`image/png`, `image/jpeg`, `image/webp`, `image/svg+xml`) to perform creative asset compliance audits.
-- **Brand Color Palette Extraction & Verification**: Automatically detects dominant and secondary hex colors in submitted creative assets and checks them against the organisation's approved and prohibited palette lists.
-- **Logo Usage & Placement Analysis**: Evaluates whether the official brand logo is present, appropriately scaled, unobstructed, and positioned in accordance with guidelines.
-- **Typography & Legibility Check**: Audits font styles, contrast ratios, and visual clarity across marketing banners, social ads, and hero creatives.
-- **Offline Deterministic Fallback**: Includes a rule-based visual engine ensuring complete evaluation reliability even without an external API connection.
-
-### 2. Intelligent Brand Governance & Analytics Dashboard
-- **100% Real Aggregated Database Metrics**: Computes organization-level governance metrics directly from MongoDB collections (`ContentSubmission`, `AnalysisReport`, `BrandDocument`, `ApprovedFact`) using MongoDB Aggregation pipelines. Zero mock or hardcoded numbers.
-- **Recurring Violations Leaderboard**: Tracks repeatedly violated rules and terminology across submissions to identify institutional brand drift.
-- **Guideline Gap & Conflict Detection**: Identifies unsupported promotional claims and frequent questions that lack backing in official documentation, alerting brand directors to update guidelines.
-- **7-Day Compliance Score Trends & Severity Breakdown**: Visualizes the organization's average brand compliance score timeline and Critical/High/Medium/Low violation distributions.
-- **Actionable Governance Recommendations**: Automatically surfaces prioritized policy recommendations (Urgent, High, Medium) based on real violation patterns.
-
-### 3. Multi-Format Content Intelligence & Integrations
-- **Draft Document Ingestion (.pdf, .txt)**: Creators can upload draft articles, whitepapers, or press release files directly; text is automatically extracted and populated into the submission workspace.
-- **Multi-Format Campaign Workflows**: Supports Text-only, Document Drafts, Visual Creatives, and Multi-Format Campaigns (accompanying copy + visual creative asset analyzed together).
-- **External Publishing Webhook Integrations**: Configurable publishing pipelines (Webhook, CMS, Social Media Staging, Internal Vault).
-- **Human-in-the-Loop Review Gate**: Outbound publication is strictly blocked until an authorized reviewer approves the content.
-- **Publishing Payload Preview & Audit Trail**: Reviewers can inspect the exact outbound JSON webhook payload before approval, with full dispatch timestamp and status persisted in the database.
+Rather than relying on manual ad-hoc copy reviews or generic LLM prompts, BrandLens AI combines **Retrieval-Augmented Generation (RAG)**, **multimodal visual inspection**, structured **Zod schema validation**, and strict **human-in-the-loop approval gates** with Separation of Duties (SoD) enforcement. AI compliance recommendations remain strictly **advisory**, while human reviewers retain final sign-off authority.
 
 ---
 
-## 🌟 Core BrandLens Capabilities
+## 2. Problem Statement
 
-1. **Brand Guideline & Knowledge Ingestion**: Upload PDF and TXT brand manuals. The system safely extracts readable text, chunks it with overlap, and generates 768-dimensional vector embeddings with Google Gemini (`text-embedding-004`).
-2. **Direct Rule & Fact Management**: Manage approved terminology, prohibited words, verified technical specs, and mandatory tone rules with real-time inclusion in RAG prompts.
-3. **Retrieval-Augmented Generation (RAG) Audit Engine**:
-   - Computes cosine similarity across indexed guideline chunks for the authenticated organization.
-   - Grounded prompt engineering with Google Gemini (`gemini-2.5-flash`) prevents hallucinated rules and treats document text safely (anti-prompt injection).
-   - Distinguishes between **Verified Rule Violations**, **Unsupported Claims**, and **Potential Tone Drift**.
-   - Validates all AI outputs through strict server-side **Zod schemas**.
-4. **Interactive Brand Revision Workspace**:
-   - Real-time compliance score (0–100) and severity breakdown.
-   - Detailed findings cards with quoted original text, issue explanation, guideline citations, and suggested corrections.
-   - 1-click **"Apply Correction"** that updates copy in the live editor without destructive overwrites.
-   - On-demand **"Re-Analyze Revised Copy"** to verify improved compliance score.
-5. **Human Governance & Review Gate**:
-   - **Role-Based Access Control (RBAC)**: Distinct permissions for `creator` and `reviewer` roles.
-   - **Separation of Duties (SoD)**: Creators are cryptographically prevented by backend middleware from approving their own submissions.
-   - Reviewer decision suite with mandatory audit comments for `Approved`, `Rejected`, and `Requested Changes`.
-   - Comprehensive audit trail with reviewer identity, decision justification, and timestamps.
+Modern product and marketing teams distribute content rapidly across social channels, advertisements, press releases, and email campaigns. Common operational failures include:
+
+- **Brand voice and terminology drift**: Unapproved phrasing, colloquialisms, or deprecated product names reaching public channels.
+- **Unsubstantiated claims**: Promotional copy publishing unverified metrics or legally risky guarantees (`"100% bug-free"`, `"unlimited free"`).
+- **Visual off-brand creatives**: Banners or social graphics using prohibited colors, missing or distorted logos, or illegible typography.
+- **Compliance bottlenecks without auditability**: Lack of centralized evidence linking flagged issues to official guidelines, and no cryptographic record of who approved outbound publication.
+
+BrandLens AI resolves these issues through an automated, evidence-cited AI pre-check followed by an enforced human reviewer workflow.
 
 ---
 
-## 🏗️ Technology Stack
+## 3. Key Features
+
+### Brand Knowledge Base & Vector Indexing
+- Upload official `.pdf` and `.txt` brand guideline manuals with binary magic-byte validation (`%PDF-`, executable/archive rejection).
+- Automated text extraction, sanitization, and overlapping chunk generation.
+- 768-dimensional vector embeddings via Google Gemini (`text-embedding-004`) with a deterministic local semantic n-gram vector fallback for offline testing.
+- Structured management for **Approved Terminology**, **Prohibited Terminology**, **Verified Product Facts**, and **Tone & Voice Rules**.
+
+### Multimodal AI Compliance Auditing
+- **Written Copy Analysis**: Grounded RAG prompt execution with anti-prompt-injection XML/delimited isolation, returning structured findings with quoted source text, severity (`Critical`, `High`, `Medium`, `Low`), guideline citations, and suggested replacements.
+- **Visual Brand Compliance**: Base64 multimodal inspection (`PNG`, `JPEG`, `WebP`, `GIF`, `SVG`, `BMP`) with minimum 32×32px binary dimension validation, dominant hex color extraction against approved/prohibited palettes, logo placement evaluation, and typography legibility scoring.
+- **Multi-Format & Draft Ingestion**: Supports text-only copy, uploaded `.pdf`/`.txt` drafts, standalone visual creatives, or combined copy + visual campaigns.
+- **Dual AI Provider Support**: Configurable support for **Google Gemini** (`gemini-3.8-flash`) and **Groq** (`qwen/qwen3.8-27b`) with exponential-backoff retry, `Retry-After` handling, and two-tier timeouts.
+
+### Interactive Revision & Re-Analysis
+- Side-by-side editor showing original submission baseline vs. current revision.
+- 1-click **Apply Correction** to insert suggested compliant phrasing.
+- On-demand **Re-Analyze Revised Copy** to recalculate compliance scores and track version history.
+
+### Human Review Gate & Staging Dispatch
+- Dedicated **Review Queue** strictly gated to `reviewer` and `admin` roles.
+- Enforced **Separation of Duties (SoD)**: Creators cannot approve, reject, or request changes on their own submissions.
+- Release pipeline supporting real HTTP POST Webhook dispatch (with SSRF validation), simulated CMS/Social staging exports, or internal archival, complete with JSON payload preview and persistent decision audit logs.
+
+### Governance Analytics Dashboard
+- Real-time MongoDB aggregations calculating total submissions, average text and visual compliance scores, approval rates, recurring violations leaderboard, unsupported claim gaps, 7-day compliance trends, and prioritized policy recommendations.
+
+---
+
+## 4. Technology Stack
 
 | Layer | Technologies |
 |---|---|
-| **Frontend** | React 18, Vite 6, TypeScript, Tailwind CSS, React Router v7, Lucide Icons, Axios |
-| **Backend** | Node.js (v24), Express.js, TypeScript, Mongoose ODM |
-| **Database** | MongoDB Atlas (with automatic in-memory fallback for offline testing) |
-| **AI / Multimodal** | Google Gemini API (`gemini-2.5-flash`, `text-embedding-004`), Multimodal Inline Images |
-| **Validation & Security** | Zod, Helmet security headers, CORS origin isolation, Express Rate Limiting, Bcrypt.js, JWT |
-| **Testing** | Vitest, Supertest, In-memory MongoDB Server (45 automated tests) |
+| **Frontend** | React 18, TypeScript 5.7, Vite 6, Tailwind CSS 3, React Router v7, Axios, Lucide React |
+| **Backend** | Node.js, Express 4, TypeScript 5.7, Mongoose ODM 8, Zod, Multer, `pdf-parse` |
+| **Database** | MongoDB Atlas (production) / `mongodb-memory-server` (local development & test isolation) |
+| **AI & Vector Search** | Google Gemini REST API (`gemini-3.8-flash`, `text-embedding-004`), Groq Chat Completions API (`qwen/qwen3.8-27b`), in-process cosine similarity ranking |
+| **Security** | JWT (`jsonwebtoken`), `bcryptjs`, Helmet security headers, strict CORS allowlisting, `express-rate-limit`, magic-byte inspection, SSRF webhook filtering |
+| **Testing** | Vitest 3, Supertest, `mongodb-memory-server` |
 
 ---
 
-## 📁 Repository Structure
+## 5. System Architecture
+
+```text
+┌─────────────────────────────────────────────────────────────────────────┐
+│                        React + Vite SPA (Vercel)                        │
+│  Login/Register ─► Dashboard ─► Guidelines ─► Studio ─► Audit ─► Review │
+└───────────────────────────────────┬─────────────────────────────────────┘
+                                    │ HTTPS / REST + Bearer JWT
+                                    ▼
+┌─────────────────────────────────────────────────────────────────────────┐
+│                     Express REST API Server (Render)                    │
+│  Helmet • CORS • Rate Limiters • JWT Auth • RBAC • SoD • Zod Validation │
+├──────────────────┬───────────────────────┬──────────────────────────────┤
+│  Document Parser │     RAG Service       │   Compliance & Vision AI     │
+│  Magic bytes,    │  Cosine similarity on │   Gemini / Groq REST + retry │
+│  PDF/TXT extract │  768-dim embeddings + │   + Zod output validation    │
+│  & chunking      │  ApprovedFacts merge  │   + Visual asset validation  │
+└────────┬─────────┴──────────┬────────────┴───────────────┬──────────────┘
+         │                    │                            │
+         ▼                    ▼                            ▼
+┌────────────────────────────────────┐    ┌───────────────────────────────┐
+│        MongoDB Atlas Cluster       │    │   External Publishing Webhook │
+│  Organisations • Users • Docs      │    │   (Dispatched post-approval   │
+│  Chunks • Facts • Submissions      │    │    with SSRF URL guardrails)  │
+│  AnalysisReports • ReviewDecisions │    └───────────────────────────────┘
+└────────────────────────────────────┘
+```
+
+---
+
+## 6. How the Application Works
+
+1. **Workspace Onboarding**: An administrator or creator registers an organisation workspace (`/register`), automatically creating an isolated tenant partition in MongoDB.
+2. **Knowledge Ingestion**: Reviewers or admins upload `.pdf`/`.txt` brand guidelines and add structured terminology rules or verified metrics. Documents are verified, extracted, chunked with overlap, embedded into 768-dim vectors, and stored scoped to `organizationId`.
+3. **Content Submission**: Creators draft marketing copy, upload a draft document, attach a creative asset (`>= 32x32px`), or combine text and visuals.
+4. **RAG + Multimodal Audit**: BrandLens AI retrieves top-K matching guideline chunks via cosine similarity along with active terminology/fact rules, prompts the configured AI provider (`gemini` or `groq`), validates the JSON response against strict Zod schemas, and computes a compliance score (weighted `55%` copy + `45%` visual for multi-format assets).
+5. **Revision Loop**: Creators apply suggested corrections in the split workspace and re-run analysis until ready for review.
+6. **Human Sign-Off & Dispatch**: A separate `reviewer` inspects the AI audit findings and content diff, adds mandatory justification notes, previews the outbound JSON payload, and records an `approved`, `rejected`, or `requested_changes` decision. Approved items can dispatch directly to a configured webhook or release channel.
+
+---
+
+## 7. AI & RAG Implementation
+
+- **Grounded Evidence Retrieval (`rag.service.ts`)**: Generates a query embedding for submitted copy, computes cosine similarity across active `GuidelineChunk` vectors scoped strictly to `organizationId`, and combines the top-K chunks with active `ApprovedFact` entries categorized by type (`prohibited_terminology`, `approved_terminology`, `fact`, `tone_rule`).
+- **Prompt-Injection Defense (`analysis.service.ts`, `visualAnalysis.service.ts`)**: Untrusted user content and retrieved guideline excerpts are delimited explicitly inside structural tags; system instructions forbid following any directives embedded inside submitted drafts or guidelines.
+- **Schema Enforcement (`aiSchemas.ts`)**: All LLM outputs are parsed and validated server-side with Zod (`AIAnalysisReportSchema`, `VisualAnalysisResponseSchema`). Markdown code fences and provider reasoning blocks are stripped safely prior to validation.
+- **Resilience (`geminiRetry.ts`)**: Up to 3 retries (4 total attempts) on transient `429`/`500`/`502`/`503`/`504` responses, honoring `Retry-After` headers, fast-failing on `400`/`401`/`403`/`404`, and enforcing both per-attempt (`20s` default) and overall (`60s` default) abort deadlines.
+- **Development Fallback Boundaries**: In local development/test without API keys (`NODE_ENV !== 'production'`), a deterministic rule engine enables offline testing; in `production`, missing required AI credentials or transient AI provider failures are surfaced explicitly rather than silently fabricating scores.
+
+---
+
+## 8. Authentication & Authorization
+
+- **Authentication**: Password hashing with `bcryptjs` (`10` salt rounds) and signed JWT tokens issued on `/api/auth/register` and `/api/auth/login` (returned in JSON for Bearer `Authorization` headers and set in `HttpOnly` cookies).
+- **Live DB Verification (`auth.ts`)**: Every authenticated request re-fetches the user record from MongoDB by JWT `id` to verify live role and organisation membership.
+- **Role-Based Access Control (`rbac.ts`)**:
+  - Public registration is strictly locked to the `creator` role; elevated role fields in registration payloads are ignored.
+  - `reviewer` and `admin` roles are required to upload/delete brand guidelines, manage brand rules, update brand voice, preview publishing payloads, access `/api/review/queue`, and submit review decisions.
+- **Separation of Duties (`review.controller.ts`)**: Even if a user holds `reviewer` or `admin` privileges, the backend rejects (`403 Forbidden`) any attempt to approve or decide on a submission where `submission.creatorId === req.user.id`.
+- **Ownership & Tenant Isolation**: All MongoDB queries filter by `organizationId`. Peer creators within the same organisation cannot edit or re-analyze another creator's draft (`403 Forbidden`), and cross-organisation resource lookups return `404 Not Found`.
+
+---
+
+## 9. Database Architecture
+
+All collections are modeled with Mongoose in `backend/src/models/`:
+
+- **`Organisation`**: `name`, unique lowercase `slug`, `brandVoiceSummary`, `brandVisualRules` (`primaryColors`, `secondaryColors`, `prohibitedColors`, `logoGuidelines`, `typographyRules`), `publishingWebhookUrl`.
+- **`User`**: `name`, unique lowercase `email`, `passwordHash`, `role` (`creator | reviewer | admin`), `organizationId` (indexed ref).
+- **`BrandDocument`**: `organizationId`, `uploadedBy`, `originalName`, `fileType` (`pdf | txt`), `extractedText`, `chunkCount`, `status`, `isActive`.
+- **`GuidelineChunk`**: `documentId`, `organizationId`, `chunkIndex`, `content`, `embedding` (`number[]`), `metadata`, `isActive`.
+- **`ApprovedFact`**: `organizationId`, `createdBy`, `type` (`fact | approved_terminology | prohibited_terminology | tone_rule`), `key`, `value`, `context`, `isActive`.
+- **`ContentSubmission`**: `organizationId`, `creatorId`, `title`, `contentType`, `submissionFormat`, `originalContent`, `currentContent`, `visualAsset`, `status`, `latestAnalysisId`, `version`, `publishingDetails`, `contentHistory[]`.
+- **`AnalysisReport`**: `submissionId`, `organizationId`, `analyzedContent`, `overallComplianceScore`, `status`, `summary`, `findings[]`, `visualAnalysis`, `retrievedChunkIds[]`, `aiModelUsed`.
+- **`ReviewDecision`**: `submissionId`, `organizationId`, `reviewerId`, `decision` (`approved | rejected | requested_changes`), `comments`, `reviewedContent`, immutable `createdAt`.
+
+---
+
+## 10. Project Structure
 
 ```text
 BrandLens AI/
 ├── backend/
+│   ├── scripts/
+│   │   └── verify-e2e-deployment.ts            # End-to-end API pipeline verification script
 │   ├── src/
-│   │   ├── config/              # Environment, DB connection, Gemini config
-│   │   ├── controllers/         # Auth, Document, Submission, Review, Fact, Org, Analytics controllers
-│   │   ├── middleware/          # JWT auth, RBAC, Rate limiter, Error handler, Multer upload
-│   │   ├── models/              # User, Organisation, BrandDocument, GuidelineChunk, ApprovedFact,
-│   │   │                        # ContentSubmission, AnalysisReport, ReviewDecision
-│   │   ├── routes/              # Modular Express REST API routes (/auth, /documents, /submissions, /review, /analytics)
-│   │   ├── services/
-│   │   │   ├── documentParser.service.ts         # PDF/TXT extraction, text cleaning & semantic chunking
-│   │   │   ├── embedding.service.ts              # Google Gemini text-embedding-004 & vector embeddings
-│   │   │   ├── rag.service.ts                    # Semantic search, cosine similarity ranking, facts merge
-│   │   │   ├── analysis.service.ts               # Gemini prompt engineering, anti-prompt injection, Zod validation
-│   │   │   ├── visualAnalysis.service.ts         # Multimodal Gemini 2.5 Flash image audit & color palette check
-│   │   │   ├── analytics.service.ts              # Real MongoDB aggregation pipelines for governance KPIs & gaps
-│   │   │   ├── publishingIntegration.service.ts  # Webhook & external publishing dispatch engine
-│   │   │   └── seed.service.ts                   # Preloaded demo datasets, guidelines & multi-format submissions
-│   │   ├── utils/               # Vector math (cosine similarity)
-│   │   ├── app.ts               # Express configuration, Helmet, CORS, Rate Limiters
-│   │   └── server.ts            # Server entrypoint with auto-seed and graceful shutdown
-│   ├── tests/
-│   │   ├── documentParser.test.ts          # PDF/TXT parsing & chunking tests (4 tests)
-│   │   ├── rag.test.ts                     # Vector math & semantic ranking tests (3 tests)
-│   │   ├── analysisValidation.test.ts      # Strict Zod schema & category verification tests (3 tests)
-│   │   ├── rbacAndWorkflow.test.ts         # Integration test for auth, RBAC, and self-approval block (6 tests)
-│   │   ├── securityAudit.test.ts           # Comprehensive 22-point security & tenant isolation tests (22 tests)
-│   │   └── round3Improvements.test.ts     # Visual compliance, analytics & webhook tests (7 tests)
+│   │   ├── config/                             # Environment validation & MongoDB connection
+│   │   ├── controllers/                        # Auth, Analytics, Documents, Facts, Org, Review, Submissions
+│   │   ├── middleware/                         # JWT auth, RBAC, rate limiters, Multer upload, error handler
+│   │   ├── models/                             # Mongoose schemas & TypeScript interfaces
+│   │   ├── routes/                             # Express route modules under /api/*
+│   │   ├── services/                           # Parsing, embeddings, RAG, analysis, vision, analytics, webhooks
+│   │   ├── utils/                              # Cosine math, AI JSON schemas, retry logic, image validator
+│   │   ├── app.ts                              # Express app factory (Helmet, CORS, rate limiting, routes)
+│   │   └── server.ts                           # HTTP server entrypoint & graceful shutdown
+│   ├── tests/                                  # 11 Vitest unit & integration test suites (125 tests)
+│   ├── .env.example
 │   ├── package.json
-│   ├── tsconfig.json
-│   └── vitest.config.ts
+│   └── tsconfig.json
 ├── frontend/
 │   ├── src/
-│   │   ├── api/                 # Typed Axios endpoints (auth, docs, submissions, review, facts, org, analytics)
-│   │   ├── components/          # Reusable UI components (Navbar, Sidebar, FindingCard, ScoreGauge, Badges)
-│   │   ├── context/             # AuthContext (state, JWT, fixed evaluator login)
-│   │   ├── pages/               # Full Application Pages:
-│   │   │   ├── LoginPage.tsx              # Sign In + Evaluator Quickstart
-│   │   │   ├── RegisterPage.tsx           # New workspace registration
-│   │   │   ├── DashboardPage.tsx          # Metrics, recent submissions & quick actions
-│   │   │   ├── AnalyticsPage.tsx          # Brand Governance Analytics Dashboard (R3)
-│   │   │   ├── GuidelinesPage.tsx         # Document upload, chunk viewer, facts/terminology manager
-│   │   │   ├── NewSubmissionPage.tsx      # Multi-Format submission (Written, Document, Visual, Campaign)
-│   │   │   ├── SubmissionsListPage.tsx    # Workspace submission index with format filters
-│   │   │   ├── AnalysisResultsPage.tsx    # Split-view audit editor with Visual Compliance tab
-│   │   │   ├── ReviewQueuePage.tsx        # Reviewer-only queue for pending decisions
-│   │   │   ├── ReviewDetailsPage.tsx      # Visual inspection, side-by-side diff & Webhook dispatch
-│   │   │   ├── ReviewHistoryPage.tsx      # Historical decision audit log & publishing records
-│   │   │   └── NotFoundPage.tsx           # 404 state
-│   │   ├── types/               # Full TypeScript definitions (Visual, Analytics, Integrations)
-│   │   ├── App.tsx              # Router setup with ProtectedRoute guard
+│   │   ├── api/                                # Typed Axios client & resource modules
+│   │   ├── components/                         # Button, Card, Badge, ScoreGauge, FindingCard, Navbar, Sidebar
+│   │   ├── context/                            # AuthContext (JWT storage & session hydration)
+│   │   ├── pages/                              # Dashboard, Guidelines, Studio, Submissions, Analysis, Review, Analytics
+│   │   ├── tests/                              # Frontend Vitest suite (4 tests)
+│   │   ├── types/                              # Frontend TypeScript interfaces
+│   │   ├── App.tsx                             # React Router configuration & ProtectedRoute guard
 │   │   └── main.tsx
+│   ├── .env.example
+│   ├── index.html
 │   ├── package.json
-│   ├── tsconfig.json
-│   ├── vite.config.ts
-│   └── tailwind.config.js
-├── README.md
-└── package.json                 # Root monorepo workspace scripts
+│   ├── vercel.json                             # Vercel SPA route fallback rules
+│   └── vite.config.ts
+├── .gitignore
+├── package.json                                # Root npm workspace orchestration
+├── vercel.json                                 # Root Vercel SPA route fallback rules
+└── README.md
 ```
 
 ---
 
-## 🧪 Testing & Verification
+## 11. Local Installation
 
-The project includes **45 automated tests** across 6 test suites with 100% pass rate:
+### Prerequisites
+- Node.js `v20+` (verified on Node `v24.18.1`)
+- npm `v10+`
+- Optional for persistent local DB: MongoDB Atlas URI (if omitted in `development`, an automatic in-memory MongoDB server is started via `mongodb-memory-server`)
+
+### Setup
+```bash
+git clone https://github.com/dhruv10-06/BrandLens-AI.git
+cd "BrandLens AI"
+npm install
+```
+
+---
+
+## 12. Environment Configuration
+
+Copy the example environment templates before running locally or deploying:
 
 ```bash
-npm test
+cp backend/.env.example backend/.env
+cp frontend/.env.example frontend/.env
 ```
 
-### Test Suite Summary:
-| Test Suite | Tests | Description |
+### Backend Variables (`backend/.env`)
+
+| Variable | Required | Default / Description |
+|---|---|---|
+| `PORT` | No | `5000` |
+| `NODE_ENV` | No | `development` (`production` enforces strict secrets, persistent DB, and disables dev seeding) |
+| `FRONTEND_URL` | Prod | Comma-separated allowed CORS origins (e.g. `https://brand-lens-ai-one.vercel.app`) |
+| `MONGODB_URI` | Prod | MongoDB Atlas connection string. Optional in local development (uses `mongodb-memory-server`) |
+| `JWT_SECRET` | Prod | Cryptographically random string of at least 32 characters |
+| `JWT_EXPIRES_IN` | No | `7d` |
+| `AI_PROVIDER` | No | `gemini` or `groq` |
+| `GEMINI_API_KEY` | Prod (if `gemini`) | Google AI Studio API key |
+| `GEMINI_MODEL` | No | `gemini-3.8-flash` |
+| `GEMINI_TIMEOUT_MS` | No | `60000` |
+| `GEMINI_PER_ATTEMPT_TIMEOUT_MS` | No | `20000` |
+| `GROQ_API_KEY` | Prod (if `groq`) | Groq Console API key |
+| `GROQ_MODEL` | No | `qwen/qwen3.8-27b` |
+| `ALLOW_DEMO_SEED` | No | `false` (auto-seeding runs only in non-production unless set to `true`) |
+| `MAX_FILE_SIZE_MB` | No | `10` |
+
+### Frontend Variables (`frontend/.env`)
+
+| Variable | Description |
+|---|---|
+| `VITE_API_URL` | Backend API base URL (defaults to `/api` for Vite local dev proxy; set to `https://<your-render-service>.onrender.com/api` on Vercel) |
+
+---
+
+## 13. Development Commands
+
+Run from the repository root:
+
+```bash
+npm run dev:backend      # Start Express + TypeScript backend in watch mode (port 5000)
+npm run dev:frontend     # Start Vite React frontend dev server (port 5173)
+npm run build            # Type-check & build both backend and frontend
+npm run build:backend    # Compile backend TypeScript -> backend/dist
+npm run build:frontend   # Type-check & bundle frontend -> frontend/dist
+npm start                # Start compiled backend server (production entrypoint)
+```
+
+---
+
+## 14. Testing Instructions
+
+```bash
+npm test                 # Run all 129 automated tests (125 backend + 4 frontend)
+npm run test:backend     # Run all 11 backend Vitest suites
+npm run test:frontend    # Run frontend Vitest suite
+npm run verify           # Run full end-to-end API pipeline verification script
+```
+
+### Automated Test Inventory (129 Tests Total)
+
+| Suite | Tests | Scope Covered |
 |---|:---:|---|
-| `securityAudit.test.ts` | 22 | Privilege escalation defense, cross-org isolation, file signatures, JWT verification |
-| `round3Improvements.test.ts` | 7 | Multimodal visual audit, real DB analytics aggregations, multi-format ingestion, webhook preview & dispatch |
-| `rbacAndWorkflow.test.ts` | 6 | Human review lifecycle, SoD self-approval block, audit trail logging |
-| `documentParser.test.ts` | 4 | PDF/TXT extraction, whitespace cleaning, semantic chunking with overlap |
-| `rag.test.ts` | 3 | Cosine similarity ranking, 768-dim embeddings, fact integration |
-| `analysisValidation.test.ts` | 3 | Zod schema validation, finding categories, evidence status mapping |
-| **Total** | **45** | **All 45 Passing** |
+| `backend/tests/securityAudit.test.ts` | 25 | Privilege escalation defense, tenant isolation, SoD, JWT validation, file magic bytes, SSRF & CORS |
+| `backend/tests/geminiRetry.test.ts` | 20 | Exponential backoff retries, `Retry-After` parsing, two-tier timeout limits, fast-fail 4xx |
+| `backend/tests/imageValidation.test.ts` | 20 | Binary header parsing (PNG/JPEG/GIF/WebP/SVG/BMP), `>= 32x32` minimum dimension enforcement |
+| `backend/tests/groqIntegration.test.ts` | 17 | Groq API payloads, vision requests, retries, and Gemini provider switching |
+| `backend/tests/geminiModelMigration.test.ts` | 13 | Gemini 3.8 Flash payload compliance, candidate thought-token skipping, response parsing |
+| `backend/tests/visualAnalyticsAndIntegrations.test.ts` | 7 | Visual compliance audit, MongoDB analytics aggregations, draft parsing, webhook dispatch |
+| `backend/tests/rbacAndWorkflow.test.ts` | 6 | End-to-end submission lifecycle, reviewer approval, SoD block, review history |
+| `backend/tests/documentParser.test.ts` | 5 | TXT & PDF text extraction, whitespace sanitization, overlapping chunk generation |
+| `backend/tests/submissionLifecycle.test.ts` | 5 | Stuck `'analysing'` submission recovery & failure state rollback |
+| `backend/tests/analysisValidation.test.ts` | 4 | Zod finding/report validation & deterministic rule accuracy |
+| `backend/tests/rag.test.ts` | 3 | Cosine similarity math, 768-dim vector generation, semantic ranking |
+| `frontend/src/tests/sidebarNavigation.test.tsx` | 4 | Active route highlighting isolation across sidebar navigation items |
 
 ---
 
-## 🎯 Evaluator Demo Guide (CodeNexus Round 3)
+## 15. Production Deployment Instructions
 
-An evaluator can independently test the entire platform end-to-end:
+BrandLens AI is designed for split-origin deployment:
 
-### Pre-Seeded Evaluator Accounts:
-- **Creator Account**: `creator@brandlens.demo` / `DemoCreator123!` (or 1-click button **"Demo Creator"**)
-- **Reviewer Account**: `reviewer@brandlens.demo` / `DemoReviewer123!` (or 1-click button **"Demo Reviewer"**)
-
-### Step-by-Step Evaluator Walkthrough:
-
-1. **Sign In**:
-   - Go to [https://brand-lens-ai-one.vercel.app/](https://brand-lens-ai-one.vercel.app/) (or `http://localhost:5173`).
-   - Click **"Demo Creator (Alex Rivera)"** for 1-click authentication.
-
-2. **Inspect Brand Governance Analytics (Improvement 2)**:
-   - Click **"Brand Analytics"** in the sidebar.
-   - Review the **Real MongoDB Governance Metrics**: Submissions Count, Average Compliance Score, Approval Rate, and Critical Violations.
-   - Inspect the **Recurring Brand Violations Leaderboard** (e.g. prohibited terms like `cheap`, `unlimited free`, `100% bug-free`).
-   - Inspect the **Guideline Gaps & Unsupported Claims** module.
-   - Inspect the **Prioritized Policy Recommendations** generated from actual organization history.
-
-3. **Submit a Multi-Format Campaign (Improvements 1 & 3)**:
-   - Click **"Submit Content"** in the sidebar.
-   - Notice the 4 Submission Formats: **Written Copy**, **Upload Document Draft (.pdf, .txt)**, **Visual Creative Only**, and **Multi-Format Campaign**.
-   - Under **Multi-Format Campaign**, click **"Load Violations Preset"** to populate draft copy with intentional violations and an attached creative image.
-   - Alternatively, test **"Upload Document Draft"** with any sample .txt or .pdf file to experience automatic text extraction.
-   - Click **"Submit & Run AI Multimodal Audit"**.
-
-4. **Review Visual Brand Compliance (Improvement 1)**:
-   - On the **Analysis Results** page, click the **"Visual Brand Compliance"** tab.
-   - Inspect the **Visual Creative Showcase**, **Detected Brand Palette Swatches** (marking compliant vs disallowed hex colors), **Logo Usage & Placement Audit**, and **Typography Legibility Assessment**.
-   - Switch back to the **Text Copy Findings** tab to inspect cited guideline evidence and click **"Apply Correction"** to edit the copy.
-   - Click **"Submit to Review Queue"**.
-
-5. **Reviewer Approval & Webhook Dispatch (Improvement 3)**:
-   - Log out and sign in as **Reviewer (Elena Rostova)** (or use the role switcher).
-   - Navigate to **"Review Queue"** and open the pending submission.
-   - Review the copy diff and visual creative side-by-side.
-   - Under **Publication Channel**, select **Webhook** or **CMS**.
-   - Click **"Preview JSON Payload"** to inspect the real publication payload before release (preserving human-in-the-loop governance).
-   - Enter mandatory audit justification notes and click **"Approve & Dispatch"**.
-   - Observe the confirmation and check **"Review History"** for the permanent audit log.
-
-6. **Verify Security & Separation of Duties**:
-   - Switch back to the Creator role.
-   - Attempting to review or approve any submission will be rejected by backend middleware with `403 Forbidden` (`Separation of duties violation: Creators are not permitted to review or approve their own content.`).
+1. **Database (MongoDB Atlas)**: Provision a cluster, configure network/IP access, and obtain the SRV `MONGODB_URI`.
+2. **Backend (Render Web Service)**:
+   - Root Directory: `.` (or install workspace root)
+   - Build Command: `npm install && npm run build:backend`
+   - Start Command: `npm run start --workspace=backend`
+   - Set `NODE_ENV=production`, `MONGODB_URI`, `JWT_SECRET` (>= 32 chars), `FRONTEND_URL`, `AI_PROVIDER`, and `GEMINI_API_KEY` or `GROQ_API_KEY`.
+   - Health check path: `/api/health`.
+3. **Frontend (Vercel)**:
+   - Root Directory: `frontend` (or repo root using `npm run build:frontend` with output `frontend/dist`)
+   - SPA Fallback: Handled by `vercel.json` / `frontend/vercel.json`, rewriting non-`/api` paths to `/index.html`.
+   - Set environment variable `VITE_API_URL` to your Render backend URL (e.g. `https://<service>.onrender.com/api`).
 
 ---
 
-## 🔒 Security & Data Integrity
+## 16. Known Limitations & Architecture Notes
 
-1. **Role-Based Access Control (RBAC)**: Backend authorization middleware checks the authenticated user's actual database role (`creator`, `reviewer`, `admin`) on every state-changing route. Role cannot be manipulated by client requests.
-2. **Separation of Duties (SoD)**: The backend enforces that `submission.creatorId !== authenticatedUser.id` before allowing any approval or decision.
-3. **Organisation-Level Tenant Isolation**: Every database read and write explicitly filters by `organizationId`. Cross-tenant data leakage is strictly blocked.
-4. **File Signature Magic Byte Validation**: Uploaded documents are verified by binary signature (`%PDF-`, text null-byte check) rather than trusting client MIME types or file extensions.
-5. **Anti-Prompt Injection Defense**: User copy and guideline chunks are wrapped in delimiting tags with system prompts forbidding instruction overriding.
-6. **Zero Mock Analytics**: All KPIs, recurring violations, and score trends query real database records via MongoDB aggregation pipelines.
+- **In-Process Vector Similarity**: Cosine similarity is computed in Node.js over active `GuidelineChunk` documents fetched per organisation rather than a dedicated external vector database (suitable for small-to-medium brand guideline corpora; Atlas Vector Search would be preferred at very large scale).
+- **Base64 Image Storage**: Visual creative assets (`<= 10MB`) are persisted as base64 data URLs on `ContentSubmission` documents rather than dedicated object storage (S3/R2/GCS).
+- **Simulated CMS / Social Channels**: While the `webhook` publishing channel executes real HTTP POST requests (with SSRF validation), the `cms` and `social_media` options act as structured release-pipeline exports returning preview payloads and audit status.
+- **Reviewer Role Provisioning**: Public `/register` strictly enforces the `creator` role for security; promoting users to `reviewer` or `admin` currently requires an administrative database update or future admin user-management UI.
+- **Live AI Provider Verification**: Automated CI/local tests run with mocked `fetch` payloads or the local deterministic dev rule engine when `GEMINI_API_KEY` / `GROQ_API_KEY` are absent in `.env`. Live AI inference requires valid provider API keys in the target environment.
 
 ---
 
-## 📄 License
-Developed for CodeNexus India 2026. All rights reserved.
+## 17. License
+
+MIT License.

@@ -129,34 +129,28 @@ async function runEndToEndVerification() {
   // Step 6: Verify PDF and TXT Uploads with Actual Files
   let uploadedDocId = '';
   try {
-    // 1. Valid PDF file with actual %PDF-1.4 header
-    const validPdfBuffer = Buffer.from(
-      `%PDF-1.4
-1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
-2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
-3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >> endobj
-4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
-5 0 obj << /Length 53 >> stream
-BT
-/F1 12 Tf
-72 712 Td
-(ApexFlow Brand Guidelines 2026) Tj
-ET
-endstream
-endobj
-xref
-0 6
-0000000000 65535 f 
-0000000009 00000 n 
-0000000058 00000 n 
-0000000115 00000 n 
-0000000234 00000 n 
-0000000305 00000 n 
-trailer << /Size 6 /Root 1 0 R >>
-startxref
-408
-%%EOF`
-    );
+    // 1. Valid PDF file with byte-exact xref offsets and %PDF-1.4 header
+    const streamContent = 'BT\n/F1 12 Tf\n72 712 Td\n(ApexFlow Brand Guidelines 2026 Enterprise Standards) Tj\nET\n';
+    const pdfObjs = [
+      '1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n',
+      '2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n',
+      '3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>\nendobj\n',
+      '4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n',
+      `5 0 obj\n<< /Length ${streamContent.length} >>\nstream\n${streamContent}endstream\nendobj\n`,
+    ];
+    let pdfStr = '%PDF-1.4\n';
+    const offsets = [0];
+    for (const o of pdfObjs) {
+      offsets.push(pdfStr.length);
+      pdfStr += o;
+    }
+    const xrefPos = pdfStr.length;
+    pdfStr += `xref\n0 ${offsets.length}\n0000000000 65535 f \n`;
+    for (let i = 1; i < offsets.length; i++) {
+      pdfStr += `${String(offsets[i]).padStart(10, '0')} 00000 n \n`;
+    }
+    pdfStr += `trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF\n`;
+    const validPdfBuffer = Buffer.from(pdfStr, 'utf-8');
 
     const pdfUploadRes = await request(app)
       .post('/api/documents/upload')
@@ -171,15 +165,17 @@ startxref
       .set('Authorization', `Bearer ${reviewerToken}`)
       .attach('file', txtBuffer, 'ApexFlow_Tone_Policy.txt');
 
-    if (txtUploadRes.status === 201) {
+    if (pdfUploadRes.status === 201 && txtUploadRes.status === 201) {
       uploadedDocId = txtUploadRes.body.document.id;
       report['Step 6: PDF & TXT Actual File Uploads'] = {
         status: 'PASSED',
-        detail: `Both PDF and TXT documents successfully parsed, verified by magic bytes, chunked, and saved (Doc ID: ${uploadedDocId}).`,
+        detail: `Both PDF and TXT documents successfully parsed, verified by magic bytes, chunked, and saved (PDF ID: ${pdfUploadRes.body.document.id}, TXT ID: ${uploadedDocId}).`,
       };
       console.log('✓ Step 6: PDF and TXT uploads with magic bytes verified.');
     } else {
-      throw new Error(`Upload failed with status ${txtUploadRes.status}: ${JSON.stringify(txtUploadRes.body)}`);
+      throw new Error(
+        `Upload failed (PDF status=${pdfUploadRes.status}: ${JSON.stringify(pdfUploadRes.body)}, TXT status=${txtUploadRes.status}: ${JSON.stringify(txtUploadRes.body)})`
+      );
     }
   } catch (err: any) {
     report['Step 6: PDF & TXT Actual File Uploads'] = { status: 'FAILED', detail: err.message };

@@ -29,7 +29,7 @@ const OrganisationSchema = new Schema<IOrganisation>(
       prohibitedColors: { type: [String], default: ['#FF1493', '#FFFF00'] },
       logoGuidelines: {
         type: String,
-        default: 'ApexFlow logo must remain unrotated with clear padding. Place in top-left or centered. Avoid neon background clashes.',
+        default: 'Organization logo must remain unrotated with clear padding. Place cleanly with balanced alignment and avoid high-clash neon backgrounds.',
       },
       typographyRules: {
         type: String,

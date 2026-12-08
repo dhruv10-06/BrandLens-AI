@@ -108,11 +108,27 @@ export class RAGService {
       const lowerContent = content.toLowerCase();
       for (const fact of activeFacts) {
         if (lowerContent.includes(fact.key.toLowerCase())) {
+          const sourceType: RetrievedEvidenceItem['sourceType'] =
+            fact.type === 'fact'
+              ? 'approved_fact'
+              : fact.type === 'tone_rule'
+              ? 'tone_rule'
+              : 'terminology';
+
+          const prefix =
+            fact.type === 'prohibited_terminology'
+              ? 'Prohibited'
+              : fact.type === 'approved_terminology'
+              ? 'Approved Term'
+              : fact.type === 'tone_rule'
+              ? 'Tone & Voice Rule'
+              : 'Verified Product Fact';
+
           evidenceList.push({
             id: fact._id.toString(),
-            sourceType: 'terminology',
+            sourceType,
             title: `Official Rule: ${fact.key}`,
-            content: `• Prohibited: "${fact.key}" -> Reason / Preferred: "${fact.value}" (Context: ${fact.context || 'Global'})`,
+            content: `• ${prefix}: "${fact.key}" -> Guidance: "${fact.value}" (Context: ${fact.context || 'Global'})`,
             similarityScore: 1.0,
           });
         }

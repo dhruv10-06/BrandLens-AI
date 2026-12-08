@@ -387,5 +387,74 @@ describe('Comprehensive Security & Authorization Audit', () => {
       expect(res.body.error).toContain('disabled in production');
     });
   });
+
+  // 8. Tenant Isolation During Public Organization Creation, SSRF & CORS Defense
+  describe('8. Multi-Tenant Registration Isolation, SSRF & CORS Protection', () => {
+    it('should create isolated organizations when two users register with the same orgName and no orgSlug', async () => {
+      const regA = await request(app)
+        .post('/api/auth/register')
+        .send({
+          name: 'Tenant A Admin',
+          email: 'tenanta@sec-audit.com',
+          password: 'Password123!',
+          orgName: 'Colliding Workspace Name',
+        });
+
+      const regB = await request(app)
+        .post('/api/auth/register')
+        .send({
+          name: 'Tenant B Admin',
+          email: 'tenantb@sec-audit.com',
+          password: 'Password123!',
+          orgName: 'Colliding Workspace Name',
+        });
+
+      expect(regA.status).toBe(201);
+      expect(regB.status).toBe(201);
+      expect(regA.body.user.organization.id).not.toBe(regB.body.user.organization.id);
+      expect(regA.body.user.organization.slug).not.toBe(regB.body.user.organization.slug);
+    });
+
+    it('should block SSRF attempts via loopback/private customWebhookUrl in review decisions', async () => {
+      const resLoopback = await request(app)
+        .post(`/api/review/decision/${submissionOrg1Id}`)
+        .set('Authorization', `Bearer ${reviewerTokenOrg1}`)
+        .send({
+          decision: 'approved',
+          comments: 'Attempting SSRF loopback webhook dispatch.',
+          publishChannel: 'webhook',
+          customWebhookUrl: 'http://127.0.0.1:8080/internal-admin',
+        });
+
+      expect(resLoopback.status).toBe(400);
+      expect(resLoopback.body.error).toContain('loopback');
+
+      const resMetadata = await request(app)
+        .post(`/api/review/decision/${submissionOrg1Id}`)
+        .set('Authorization', `Bearer ${reviewerTokenOrg1}`)
+        .send({
+          decision: 'approved',
+          comments: 'Attempting SSRF cloud metadata endpoint.',
+          publishChannel: 'webhook',
+          customWebhookUrl: 'http://169.254.169.254/latest/meta-data/',
+        });
+
+      expect(resMetadata.status).toBe(400);
+      expect(resMetadata.body.error).toContain('private, or link-local');
+    });
+
+    it('should reject untrusted third-party vercel.app origins in CORS while allowing official frontend origin', async () => {
+      const blockedRes = await request(app)
+        .get('/api/health')
+        .set('Origin', 'https://untrusted-attacker-app.vercel.app');
+      expect(blockedRes.status).toBe(500);
+
+      const allowedRes = await request(app)
+        .get('/api/health')
+        .set('Origin', 'https://brand-lens-ai-one.vercel.app');
+      expect(allowedRes.status).toBe(200);
+      expect(allowedRes.headers['access-control-allow-origin']).toBe('https://brand-lens-ai-one.vercel.app');
+    });
+  });
 });
 

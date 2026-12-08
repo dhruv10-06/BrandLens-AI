@@ -71,7 +71,7 @@ export const Sidebar: React.FC = () => {
             <span>Brand Guidelines</span>
           </div>
           <p className="text-espresso-700 leading-relaxed text-[11px]">
-            Every creative asset is vetted against vectorized brand guidelines and verified factual assertions with zero halluncination tolerance.
+            Every creative asset is vetted against vectorized brand guidelines and verified factual assertions with zero hallucination tolerance.
           </p>
         </div>
       </div>
@@ -80,11 +80,11 @@ export const Sidebar: React.FC = () => {
       <div className="p-4 border-t border-[#E2D7C5] text-[11px] text-espresso-600 flex items-center justify-between bg-[#EFE8DA]">
         <div className="flex items-center gap-1.5 font-mono text-espresso-800 font-medium">
           <Cpu className="w-3.5 h-3.5 text-brass-700" />
-          <span>Atelier Engine</span>
+          <span>BrandLens Engine</span>
         </div>
         <span className="flex items-center gap-1.5 text-forest-900 font-semibold text-[10px] uppercase tracking-wider font-mono">
           <span className="w-1.5 h-1.5 rounded-full bg-forest-800 animate-pulse" />
-          Llama 3.3 Active
+          AI Engine Active
         </span>
       </div>
     </aside>
